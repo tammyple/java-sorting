@@ -1,36 +1,45 @@
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.PrintWriter;
-import java.io.File;
+import java.io.*;
+import java.util.HashMap;
+import java.util.Map;
 
-// Logs the result of each sort run to a CSV file
 public class ResultLogger {
+    // Map to track which files have already written their headers
+    private static final Map<String, Boolean> headerWritten = new HashMap<>();
 
-    private static final String FILE_NAME = "results.csv";
-    private static boolean headerWritten = false;
+    public static void logDynamic(String callerClass, String hybridMethod, String pivotStrategy, int cutoff,
+                                String day, String orderType, int runTimes, long avgTime) {
 
-    public static void log(String hybridMethod, String pivotStrategy, int cutoff, String day, String orderType, int runTimes, long avgTime) {
+        String fileName;
+
+        // Determine which file to write to based on the caller class
+        if (callerClass.contains("QuickSortTest")) {
+            fileName = "quicksort_results.csv";
+        } else if (callerClass.contains("HybridQuickSorter") || callerClass.contains("HybridMostlySorted")) {
+            fileName = "hybrid_results.csv";
+        } else {
+            fileName = "general_results.csv"; // fallback for other test classes
+        }
+
         try {
-            File file = new File(FILE_NAME);
-            // Creates a new file if not exists
-            boolean isNewFile = file.createNewFile(); 
+            File file = new File(fileName);
+            boolean isNewFile = file.createNewFile(); // Creates file if it doesn't exist
 
-            PrintWriter writer = new PrintWriter(new FileWriter(FILE_NAME, true));
+            // Create writer in append mode
+            PrintWriter writer = new PrintWriter(new FileWriter(fileName, true));
 
-            // Write header only once per program execution and only if it's a new file
-            if (!headerWritten && isNewFile) {
+            // Write header if this file hasn’t written a header yet
+            if (!headerWritten.getOrDefault(fileName, false)) {
                 writer.println("HybridMethod,PivotStrategy,Cutoff,Day,OrderType,RunTimes,AverageTime(ms)");
-                headerWritten = true;
+                headerWritten.put(fileName, true);
             }
 
-            //Append a new line to the CSV file with details of each test run
-            writer.printf("%s,%s,%d,%s,%s,%d,%d%n", hybridMethod, pivotStrategy, cutoff, day, orderType, runTimes, avgTime);
+            // Write result row
+            writer.printf("%s,%s,%d,%s,%s,%d,%d%n",
+                    hybridMethod, pivotStrategy, cutoff, day, orderType, runTimes, avgTime);
 
             writer.close();
-        // Exception handling    
         } catch (IOException e) {
             System.out.println("Error writing to CSV: " + e.getMessage());
         }
     }
 }
-

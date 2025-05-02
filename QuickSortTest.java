@@ -5,15 +5,17 @@ public class QuickSortTest {
 
     // Run standalone QuickSort test for each day and scenario
     public static void main(String[] args) {
-        String pivotStrategy;
-
         // Prompt user for pivot strategy
         while (true) {
-            pivotStrategy = Input.getString("Enter pivot strategy (first, last, random, median): ").toLowerCase();
-            if (pivotStrategy.equals("first") || pivotStrategy.equals("last") ||
-                pivotStrategy.equals("random") || pivotStrategy.equals("median")) break;
+            String input = Input.getString("Enter pivot strategy (first, last, random, median): ").toLowerCase();
+            if (input.equals("first") || input.equals("last") ||
+                input.equals("random") || input.equals("median")) {
+                QuickSort.pivotStrategy = input;  
+                break;
+            }
             System.out.println("Invalid input. Try: first, last, random, or median.");
         }
+        
 
         // Prompt for runTimes
         while (true) {
@@ -36,17 +38,17 @@ public class QuickSortTest {
 
             // Random
             EfficiencyTester.measure(dayName + " (Random Order)", dayList, "random",
-                (list, first, last) -> QuickSort.quickSort(list, first, last, SortConfig.pivotStrategy));
+                (list, first, last) -> QuickSort.quickSort(list, first, last));
 
             // Sorted
             Collections.sort(dayList);
             EfficiencyTester.measure(dayName + " (Already Sorted)", dayList, "sorted",
-                (list, first, last) -> QuickSort.quickSort(list, first, last, SortConfig.pivotStrategy));
+                (list, first, last) -> QuickSort.quickSort(list, first, last));
 
             // Reverse Sorted
             Collections.sort(dayList, Collections.reverseOrder());
             EfficiencyTester.measure(dayName + " (Reverse Sorted)", dayList, "reversed",
-                (list, first, last) -> QuickSort.quickSort(list, first, last, SortConfig.pivotStrategy));
+                (list, first, last) -> QuickSort.quickSort(list, first, last));
         }
 
         Input.close();

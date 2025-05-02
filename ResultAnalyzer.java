@@ -3,9 +3,9 @@ import java.io.*;
 import java.util.*;
 
 /**
- * ResultAnalyzer analyzes sorting performance results from results.csv.
+ * ResultAnalyzer provides sorting performance results from results.csv.
  * It calculates average time and standard deviation per configuration,
- * detects unstable results, and ranks best-performing strategies.
+ * then it detects unstable results, and ranks best-performing strategies.
  */
 public class ResultAnalyzer {
 
