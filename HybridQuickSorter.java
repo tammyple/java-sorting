@@ -39,6 +39,7 @@ public class HybridQuickSorter {
 
         // 2. Get cutoff, pivot and run times from SortConfig
         SortConfig.promptCommonInputs();
+        pivotStrategy = SortConfig.pivotStrategy;
 
         //  3. Perform hybrid sort tests (small enough) for 7 days of item data 
         for (int d = 0; d < ItemDataGenerator.getNumberOfDays(); d++) {

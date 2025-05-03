@@ -6,7 +6,7 @@ public class HybridMostlySorted {
 
     public static int cutoff;
     public static String pivotStrategy; // "first", "last", "random" or "median"
-    public static String finalSort; // "selection" or "insertion"
+    public static String hybridMethod; // "selection" or "insertion"
 
     // QuickSort only for large sublists (larger than the cutoff value)
     // Smaller sublists are left untouched (mostly sorted), until later
@@ -23,7 +23,7 @@ public class HybridMostlySorted {
 
     // After mostly sorted array, apply a final sort for the full list (insertion or selection)
     private static void fullSort(ArrayList<Integer> list, int first, int last) {
-        if (finalSort.equals("insertion")) {
+        if (hybridMethod.equals("insertion")) {
             InsertionSort.insertionSort(list, first, last);
         } else {
             SelectionSort.selectionSort(list, first, last);
@@ -32,14 +32,15 @@ public class HybridMostlySorted {
     public static void main(String[] args) {
         // 1. Get final sort type from user input: "selection" or "insertion"
         while (true) {
-            finalSort = Input.getString("Enter final sort method (selection or insertion): ").toLowerCase();
+            hybridMethod = Input.getString("Enter final sort method (selection or insertion): ").toLowerCase();
             // Handle invalid user input
-            if (finalSort.equals("selection") || finalSort.equals("insertion")) break;
+            if (hybridMethod.equals("selection") || hybridMethod.equals("insertion")) break;
             System.out.println("Invalid input. Please enter 'selection' or 'insertion'.");
         }
 
         // 2. Get cutoff, pivot and run times from SortConfig
         SortConfig.promptCommonInputs();
+        pivotStrategy = SortConfig.pivotStrategy;
 
         //  5. Perform hybrid sort (mostly sorted) for 7 days of item data 
         for (int d = 0; d < ItemDataGenerator.getNumberOfDays(); d++) {
