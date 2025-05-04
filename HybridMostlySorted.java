@@ -5,11 +5,10 @@ import java.util.Collections;
 public class HybridMostlySorted {
 
     public static int cutoff;
-    public static String pivotStrategy; // "first", "last", "random" or "median"
-    public static String hybridMethod; // "selection" or "insertion"
+    public static String pivotStrategy;  // "first", "last", "random", or "median"
+    public static String hybridMethod;   // "selection" or "insertion"
 
-    // QuickSort only for large sublists (larger than the cutoff value)
-    // Smaller sublists are left untouched (mostly sorted), until later
+    // Performs partial QuickSort only for large sublists (larger than cutoff)
     public static ArrayList<Integer> partialQuickSort(ArrayList<Integer> list, int first, int last) {
         if (first < last) {
             if (last - first + 1 > cutoff) {
@@ -21,7 +20,7 @@ public class HybridMostlySorted {
         return list;
     }
 
-    // After mostly sorted array, apply a final sort for the full list (insertion or selection)
+    // Applies the final sort (either insertion or selection) on the entire list
     private static void fullSort(ArrayList<Integer> list, int first, int last) {
         if (hybridMethod.equals("insertion")) {
             InsertionSort.insertionSort(list, first, last);
@@ -29,43 +28,47 @@ public class HybridMostlySorted {
             SelectionSort.selectionSort(list, first, last);
         }
     }
+
     public static void main(String[] args) {
-        // 1. Get final sort type from user input: "selection" or "insertion"
+        // Step 1: Get final sorting method from user
         while (true) {
             hybridMethod = Input.getString("Enter final sort method (selection or insertion): ").toLowerCase();
-            // Handle invalid user input
             if (hybridMethod.equals("selection") || hybridMethod.equals("insertion")) break;
             System.out.println("Invalid input. Please enter 'selection' or 'insertion'.");
         }
 
-        // 2. Get cutoff, pivot and run times from SortConfig
+        // Step 2: Prompt for pivot strategy and cutoff
         SortConfig.promptCommonInputs();
         pivotStrategy = SortConfig.pivotStrategy;
 
-        //  5. Perform hybrid sort (mostly sorted) for 7 days of item data 
+        // Step 3: Run hybrid sort on item data for each day (random, sorted, reversed)
         for (int d = 0; d < ItemDataGenerator.getNumberOfDays(); d++) {
             ArrayList<Integer> dayList = ItemDataGenerator.generateItemsForDay(d);
             String dayName = ItemDataGenerator.getDayName(d);
 
-            // Calculate actual cutoff if user entered a percentage 
+            // Recalculate cutoff if it's a percentage
             if (SortConfig.isPercentage) {
                 SortConfig.cutoff = (int) Math.ceil((SortConfig.percentageValue / 100.0) * dayList.size());
             }
 
-            // Run 3 scenarios per day: random, sorted, reversed
-            EfficiencyTester.measure(dayName + " (Random Order)", dayList, "random", (list, first, last) -> {
+            // Random order
+            EfficiencyTester.measure(dayName + " (Random Order)", new ArrayList<>(dayList), "random", (list, first, last) -> {
                 partialQuickSort(list, first, last);
                 fullSort(list, first, last);
             });
 
-            Collections.sort(dayList);
-            EfficiencyTester.measure(dayName + " (Already Sorted)", dayList, "sorted", (list, first, last) -> {
+            // Already sorted
+            ArrayList<Integer> sortedList = new ArrayList<>(dayList);
+            Collections.sort(sortedList);
+            EfficiencyTester.measure(dayName + " (Already Sorted)", sortedList, "sorted", (list, first, last) -> {
                 partialQuickSort(list, first, last);
                 fullSort(list, first, last);
             });
 
-            Collections.sort(dayList, Collections.reverseOrder());
-            EfficiencyTester.measure(dayName + " (Reverse Sorted)", dayList, "reversed", (list, first, last) -> {
+            // Reverse sorted
+            ArrayList<Integer> reversedList = new ArrayList<>(dayList);
+            Collections.sort(reversedList, Collections.reverseOrder());
+            EfficiencyTester.measure(dayName + " (Reverse Sorted)", reversedList, "reversed", (list, first, last) -> {
                 partialQuickSort(list, first, last);
                 fullSort(list, first, last);
             });
@@ -74,3 +77,7 @@ public class HybridMostlySorted {
         Input.close();
     }
 }
+
+
+
+

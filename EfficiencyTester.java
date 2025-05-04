@@ -1,25 +1,37 @@
 import java.util.ArrayList;
 
 public class EfficiencyTester {
-    public static int runTimes = 3; // Default value; can be changed by user input
+    public static int runTimes = 3; // Default value; user can override
 
-    // Functional interface for general sorting method reference
+    // Functional interface
     public interface SortingFunction {
         void sort(ArrayList<Integer> list, int first, int last);
     }
 
-    // Measure efficiency of sorting algorithm
+    // Main measure method
     public static void measure(String label, ArrayList<Integer> list, String orderType, SortingFunction sorter) {
         long totalTime = 0;
-        boolean failedDueToStack = false;
+        boolean failedDueToStack = false;       // StackOverFlow error
+        boolean abortedDueToSlowness = false;  // Takes to long to run, inefficient
 
         for (int r = 0; r < runTimes; r++) {
+
             ArrayList<Integer> copy = new ArrayList<>(list);
             try {
                 long start = System.currentTimeMillis();
                 sorter.sort(copy, 0, copy.size() - 1);
                 long end = System.currentTimeMillis();
-                totalTime += (end - start);
+                
+                long timeTaken = end - start;
+                
+                // Abort this configuration if a single run exceeds 7000ms
+                if (timeTaken > 7000) {
+                    System.out.printf("%s → ABORTED: Run %d took too long (%d ms), likely inefficient.%n", label, r + 1, timeTaken);
+                    abortedDueToSlowness = true;
+                    break;
+                }
+                
+                totalTime += timeTaken;
             } catch (StackOverflowError e) {
                 System.out.printf("Stack overflow during run %d for %s%n", r + 1, label);
                 failedDueToStack = true;
@@ -31,15 +43,20 @@ public class EfficiencyTester {
             }
         }
 
-        long average = failedDueToStack ? -1 : totalTime / runTimes;
-
+        long average = (failedDueToStack || abortedDueToSlowness ) ? -1 : totalTime / runTimes;
+        
+        // Stop run if encounter error/stackoverflow/inefficiency
         if (average == -1) {
-            System.out.printf("%s → FAILED due to StackOverflow or error%n", label);
+            if (abortedDueToSlowness) {
+                System.out.printf("%s → ABORTED due to slow performance%n", label);
+            } else {
+                System.out.printf("%s → FAILED due to StackOverflow or error%n", label);
+            }
         } else {
             System.out.printf("%s → Average Time Taken: %d ms over %d runs.%n", label, average, runTimes);
         }
 
-        // Determine the caller class dynamically
+        // Determine caller
         String callerClass = detectCallerClass();
 
         String hybridMode = switch (callerClass) {
@@ -76,6 +93,7 @@ public class EfficiencyTester {
         );
     }
 
+    // Detect caller class
     private static String detectCallerClass() {
         StackTraceElement[] stack = Thread.currentThread().getStackTrace();
         for (StackTraceElement element : stack) {
@@ -88,3 +106,4 @@ public class EfficiencyTester {
         return "unknown";
     }
 }
+
