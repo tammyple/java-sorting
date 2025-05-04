@@ -62,23 +62,26 @@ public class EfficiencyTester {
         String hybridMode = switch (callerClass) {
             case "HybridQuickSorter" -> "SmallEnough";
             case "HybridMostlySorted" -> "MostlySorted";
+            case "AdaptiveHybrid" -> "Custom";
             default -> "quick";
         };
-
+        
         String hybridMethod = switch (callerClass) {
             case "HybridQuickSorter" -> HybridQuickSorter.hybridMethod;
             case "HybridMostlySorted" -> HybridMostlySorted.hybridMethod;
+            case "AdaptiveHybrid" -> "adaptive";
             default -> "quick";
         };
-
+        
         String pivotStrategy = switch (callerClass) {
             case "QuickSortTest" -> QuickSort.pivotStrategy;
             case "HybridQuickSorter" -> HybridQuickSorter.pivotStrategy;
             case "HybridMostlySorted" -> HybridMostlySorted.pivotStrategy;
+            case "AdaptiveHybrid" -> SortConfig.pivotStrategy; // or fixed as "random"
             default -> "unknown";
         };
 
-        int cutoff = callerClass.equals("QuickSortTest") ? 0 : SortConfig.cutoff;
+        int cutoff = callerClass.equals("QuickSortTest") || callerClass.equals("AdaptiveHybrid") ? 0 : SortConfig.cutoff;
 
         ResultLogger.logDynamic(
             callerClass,

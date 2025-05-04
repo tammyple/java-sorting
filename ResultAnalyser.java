@@ -88,9 +88,9 @@ public class ResultAnalyser {
             List<String> strategies = List.of(
                 "smallenough-selection", "smallenough-insertion",
                 "mostlysorted-selection", "mostlysorted-insertion",
-                "custom-selection"
+                "adaptive"
             );
-
+            
             // Print header
             System.out.println("\n=== Daily Comparison of Strategies ===");
             System.out.printf("%-12s", "Date");

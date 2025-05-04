@@ -14,9 +14,9 @@ public static void logDynamic(String callerClass, String hybridMode, String hybr
     // Determine output file and hybridMode label
     if (callerClass.contains("QuickSortTest")) {
         fileName = "quicksort_results.csv";
-    } else if (callerClass.contains("HybridMostlySorted")) {
-        fileName = "hybrid_results.csv";
-    } else if (callerClass.contains("HybridQuickSorter")) {
+    } else if (callerClass.contains("HybridMostlySorted") ||
+            callerClass.contains("HybridQuickSorter") ||
+            callerClass.contains("AdaptiveHybrid")) {
         fileName = "hybrid_results.csv";
     } else {
         fileName = "general_results.csv";

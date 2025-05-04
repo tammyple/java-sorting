@@ -1096,3 +1096,5 @@ MostlySorted,insertion,random,20000,Saturday,reversed,50,13
 MostlySorted,insertion,random,100000,Sunday,random,50,104
 MostlySorted,insertion,random,100000,Sunday,sorted,50,73
 MostlySorted,insertion,random,100000,Sunday,reversed,50,77
+
+

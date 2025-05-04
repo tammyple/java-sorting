@@ -38,7 +38,7 @@ public class HybridMostlySorted {
         }
 
         // Step 2: Prompt for pivot strategy and cutoff
-        SortConfig.promptCommonInputs();
+        SortConfig.promptCommonInputs("HybridMostlySorted");
         pivotStrategy = SortConfig.pivotStrategy;
 
         // Step 3: Run hybrid sort on item data for each day (random, sorted, reversed)

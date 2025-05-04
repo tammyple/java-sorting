@@ -9,24 +9,26 @@ public class SortConfig {
     public static int runTimes;
 
     // Prompt for common hybrid sorting configuration
-    public static void promptCommonInputs() {
+    public static void promptCommonInputs(String callerClass) {
         //  1. Prompt user for cutoff value (number or percentage)
-        while (true) {
-            String cutoffInput = Input.getString("Enter cutoff size (e.g., 10, 20, 50, 100 or 5%, 10%): ").trim();
-            try {
-                if (cutoffInput.endsWith("%")) {
-                    isPercentage = true;
-                    percentageValue = Integer.parseInt(cutoffInput.replace("%", ""));
-                    // Handle invalid user input
-                    if (percentageValue <= 0 || percentageValue > 100) throw new NumberFormatException();
-                } else {
-                    cutoff = Integer.parseInt(cutoffInput);
-                    if (cutoff <= 0) throw new NumberFormatException();
+        if (!callerClass.equals("AdaptiveHybrid") && !callerClass.equals("QuickSortTest")) {
+            while (true) {
+                String cutoffInput = Input.getString("Enter cutoff size (e.g., 10, 20, 50, 100 or 5%, 10%): ").trim();
+                try {
+                    if (cutoffInput.endsWith("%")) {
+                        isPercentage = true;
+                        percentageValue = Integer.parseInt(cutoffInput.replace("%", ""));
+                        // Handle invalid user input
+                        if (percentageValue <= 0 || percentageValue > 100) throw new NumberFormatException();
+                    } else {
+                        cutoff = Integer.parseInt(cutoffInput);
+                        if (cutoff <= 0) throw new NumberFormatException();
+                    }
+                    break;
+                // Exception handling
+                } catch (NumberFormatException e) {
+                    System.out.println("Invalid cutoff. Enter a positive number or percentage like '10%' or '50'.");
                 }
-                break;
-            // Exception handling
-            } catch (NumberFormatException e) {
-                System.out.println("Invalid cutoff. Enter a positive number or percentage like '10%' or '50'.");
             }
         }
 
@@ -54,6 +56,19 @@ public class SortConfig {
                 System.out.println("Invalid input. Enter a whole number like 3, 10, or 100.");
             }
         }
+    }
+
+    // Detect caller class
+    private static String detectCallerClass() {
+        StackTraceElement[] stack = Thread.currentThread().getStackTrace();
+        for (StackTraceElement element : stack) {
+            String className = element.getClassName();
+            if (!className.equals(EfficiencyTester.class.getName()) &&
+                !className.equals(Thread.class.getName())) {
+                return className.substring(className.lastIndexOf('.') + 1);
+            }
+        }
+        return "unknown";
     }
 }
 
