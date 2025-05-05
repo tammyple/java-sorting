@@ -38,14 +38,14 @@ public class AdaptiveHybrid {
     }
 
     public static void main(String[] args) {
-        SortConfig.promptCommonInputs("algorithms.AdaptiveHybrid");
+        SortConfig.promptCommonInputs("AdaptiveHybrid");
 
         for (int d = 0; d < ItemDataGenerator.getNumberOfDays(); d++) {
             ArrayList<Integer> dayList = ItemDataGenerator.generateItemsForDay(d);
             String dayName = ItemDataGenerator.getDayName(d);
 
             //Random order
-            EfficiencyTester.measure(dayName + " (Random Order)", new ArrayList<>(dayList), "random", new EfficiencyTester.SortingFunction() {
+            EfficiencyTester.measure("AdaptiveHybrid", dayName + " (Random Order)", new ArrayList<>(dayList), "random", new EfficiencyTester.SortingFunction() {
                 @Override
                 public void sort(ArrayList<Integer> list, int first, int last) {
                     adaptiveSort(list, first, last);
@@ -55,7 +55,7 @@ public class AdaptiveHybrid {
             // Sorted order
             ArrayList<Integer> sortedList = new ArrayList<>(dayList);
             Collections.sort(sortedList);
-            EfficiencyTester.measure(dayName + " (Already Sorted)", sortedList, "sorted", new EfficiencyTester.SortingFunction() {
+            EfficiencyTester.measure("AdaptiveHybrid", dayName + " (Already Sorted)", sortedList, "sorted", new EfficiencyTester.SortingFunction() {
                 @Override
                 public void sort(ArrayList<Integer> list, int first, int last) {
                     adaptiveSort(list, first, last);
@@ -65,7 +65,7 @@ public class AdaptiveHybrid {
             // Reverse-Sorted order
             ArrayList<Integer> reversedList = new ArrayList<>(dayList);
             Collections.sort(reversedList, Collections.reverseOrder());
-            EfficiencyTester.measure(dayName + " (Reverse Sorted)", reversedList, "reversed", new EfficiencyTester.SortingFunction() {
+            EfficiencyTester.measure("AdaptiveHybrid", dayName + " (Reverse Sorted)", reversedList, "reversed", new EfficiencyTester.SortingFunction() {
                 @Override
                 public void sort(ArrayList<Integer> list, int first, int last) {
                     adaptiveSort(list, first, last);

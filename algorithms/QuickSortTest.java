@@ -23,17 +23,17 @@ public class QuickSortTest {
             String dayName = ItemDataGenerator.getDayName(d);
 
             // Random
-            EfficiencyTester.measure(dayName + " (Random Order)", dayList, "random",
+            EfficiencyTester.measure("QuickSortTest", dayName + " (Random Order)", dayList, "random",
                 (list, first, last) -> QuickSort.quickSort(list, first, last));
 
             // Sorted
             Collections.sort(dayList);
-            EfficiencyTester.measure(dayName + " (Already Sorted)", dayList, "sorted",
+            EfficiencyTester.measure("QuickSortTest", dayName + " (Already Sorted)", dayList, "sorted",
                 (list, first, last) -> QuickSort.quickSort(list, first, last));
 
             // Reverse Sorted
             Collections.sort(dayList, Collections.reverseOrder());
-            EfficiencyTester.measure(dayName + " (Reverse Sorted)", dayList, "reversed",
+            EfficiencyTester.measure("QuickSortTest", dayName + " (Reverse Sorted)", dayList, "reversed",
                 (list, first, last) -> QuickSort.quickSort(list, first, last));
         }
 

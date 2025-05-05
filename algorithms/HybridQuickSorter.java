@@ -59,13 +59,13 @@ public class HybridQuickSorter {
             }
 
             // Run 3 scenarios per day: random, sorted, reversed
-            EfficiencyTester.measure(dayName + " (Random Order)", dayList, "random", HybridQuickSorter::hybridQuickSort);
+            EfficiencyTester.measure("HybridQuickSorter", dayName + " (Random Order)", dayList, "random", HybridQuickSorter::hybridQuickSort);
 
             Collections.sort(dayList);
-            EfficiencyTester.measure(dayName + " (Already Sorted)", dayList, "sorted", HybridQuickSorter::hybridQuickSort);
+            EfficiencyTester.measure("HybridQuickSorter", dayName + " (Already Sorted)", dayList, "sorted", HybridQuickSorter::hybridQuickSort);
 
             Collections.sort(dayList, Collections.reverseOrder());
-            EfficiencyTester.measure(dayName + " (Reverse Sorted)", dayList, "reversed", HybridQuickSorter::hybridQuickSort);
+            EfficiencyTester.measure("HybridQuickSorter", dayName + " (Reverse Sorted)", dayList, "reversed", HybridQuickSorter::hybridQuickSort);
         }
 
         // Close input stream

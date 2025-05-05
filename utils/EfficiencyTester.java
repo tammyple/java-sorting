@@ -3,7 +3,6 @@ package utils;
 import algorithms.QuickSort;
 import algorithms.HybridQuickSorter;
 import algorithms.HybridMostlySorted;
-import algorithms.AdaptiveHybrid;
 
 import java.util.ArrayList;
 
@@ -16,7 +15,7 @@ public class EfficiencyTester {
     }
 
     // Main measure method
-    public static void measure(String label, ArrayList<Integer> list, String orderType, SortingFunction sorter) {
+    public static void measure(String callerClass, String label, ArrayList<Integer> list, String orderType, SortingFunction sorter) {
         long totalTime = 0;
         boolean failedDueToStack = false;       // StackOverFlow error
         boolean abortedDueToSlowness = false;  // Takes to long to run, inefficient test
@@ -63,9 +62,7 @@ public class EfficiencyTester {
             System.out.printf("%s → Average Time Taken: %d ms over %d runs.%n", label, average, runTimes);
         }
 
-        // Determine caller
-        String callerClass = detectCallerClass();
-
+        // Determine hybridMode, hybridMethod, cutoff based on CallerClass (algorithm method)
         String hybridMode = switch (callerClass) {
             case "HybridQuickSorter" -> "SmallEnough";
             case "HybridMostlySorted" -> "MostlySorted";
@@ -90,6 +87,7 @@ public class EfficiencyTester {
 
         int cutoff = callerClass.equals("QuickSortTest") || callerClass.equals("AdaptiveHybrid") ? 0 : SortConfig.cutoff;
 
+        // Log results 
         analysis.ResultLogger.logDynamic(
             callerClass,
             hybridMode,
@@ -101,19 +99,6 @@ public class EfficiencyTester {
             runTimes,
             average
         );
-    }
-
-    // Detect caller class
-    private static String detectCallerClass() {
-        StackTraceElement[] stack = Thread.currentThread().getStackTrace();
-        for (StackTraceElement element : stack) {
-            String className = element.getClassName();
-            if (!className.equals(EfficiencyTester.class.getName()) &&
-                !className.equals(Thread.class.getName())) {
-                return className.substring(className.lastIndexOf('.') + 1);
-            }
-        }
-        return "unknown";
     }
 }
 

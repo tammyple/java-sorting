@@ -12,7 +12,7 @@ public class SortConfig {
     // Prompt for common hybrid sorting configuration
     public static void promptCommonInputs(String callerClass) {
         //  1. Prompt user for cutoff value (number or percentage)
-        if (!callerClass.equals("algorithms.AdaptiveHybrid") && !callerClass.equals("QuickSortTest")) {
+        if (!callerClass.equals("AdaptiveHybrid") && !callerClass.equals("QuickSortTest")) {
             while (true) {
                 String cutoffInput = Input.getString("Enter cutoff size (e.g., 10, 20, 50, 100 or 5%, 10%): ").trim();
                 try {

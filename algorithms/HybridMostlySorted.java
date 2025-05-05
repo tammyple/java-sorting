@@ -59,7 +59,7 @@ public class HybridMostlySorted {
             }
 
             // Random order
-            EfficiencyTester.measure(dayName + " (Random Order)", new ArrayList<>(dayList), "random", (list, first, last) -> {
+            EfficiencyTester.measure("HybridMostlySorted", dayName + " (Random Order)", new ArrayList<>(dayList), "random", (list, first, last) -> {
                 partialQuickSort(list, first, last);
                 fullSort(list, first, last);
             });
@@ -67,7 +67,7 @@ public class HybridMostlySorted {
             // Already sorted
             ArrayList<Integer> sortedList = new ArrayList<>(dayList);
             Collections.sort(sortedList);
-            EfficiencyTester.measure(dayName + " (Already Sorted)", sortedList, "sorted", (list, first, last) -> {
+            EfficiencyTester.measure("HybridMostlySorted", dayName + " (Already Sorted)", sortedList, "sorted", (list, first, last) -> {
                 partialQuickSort(list, first, last);
                 fullSort(list, first, last);
             });
@@ -75,7 +75,7 @@ public class HybridMostlySorted {
             // Reverse sorted
             ArrayList<Integer> reversedList = new ArrayList<>(dayList);
             Collections.sort(reversedList, Collections.reverseOrder());
-            EfficiencyTester.measure(dayName + " (Reverse Sorted)", reversedList, "reversed", (list, first, last) -> {
+            EfficiencyTester.measure("HybridMostlySorted", dayName + " (Reverse Sorted)", reversedList, "reversed", (list, first, last) -> {
                 partialQuickSort(list, first, last);
                 fullSort(list, first, last);
             });
